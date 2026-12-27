@@ -91,13 +91,14 @@ python .claude/skills/missed-schedules/missed_schedules.py check
 |---|---|---|
 | [agent-schedule-guard](https://github.com/Konoyo-014/agent-schedule-guard) | 当 Claude 说“60 秒后再看”却没有设置定时器时，拦下这一轮 | 只看单轮对话，没有预期任务清单。要检查聊天中的口头承诺，请用它 |
 | [clock-out](https://github.com/nias2734-wq/clock-out) | 记录 `CronCreate` 任务、自动续期，并唤醒已关闭的会话（Windows） | 更擅长让任务持续运行。它没有清单，因此不知道从未创建过的任务 |
+| [claude-code-scheduler](https://github.com/jshchnz/claude-code-scheduler) | 通过 launchd、crontab 或任务计划程序运行 Claude 任务。它的状态命令会把自己的任务文件与调度器对比 | 思路相同，但只针对它自己的任务。这些任务不需要打开会话。它不检查 `CronCreate` 任务 |
 | [cronproof](https://github.com/tomlen045/cronproof)、[cronix](https://github.com/awbx/cronix) | 把基线或清单与实际任务对比 | 思路相同，但对象是 crontab 等调度器，不是会话任务 |
 | [ai-agent-fleet-monitor](https://github.com/waltermitas/ai-agent-fleet-monitor) | 找出没有启动或没有结束的运行 | 它检查运行情况，本工具检查是否注册 |
 
 ## 测试情况
 
 - 29 项自动测试，环境为 Windows 11、Python 3.9、3.12 和 3.14。未在 macOS 和 Linux 上测试。
-- 钩子在一个真实会话中运行过（Claude Code 2.1.358，Windows）：报告了缺失的任务，会话结束时删除了保存的结果。
+- 钩子在一个非交互会话中运行过（`claude -p`，Claude Code 2.1.358，Windows）：报告了缺失的任务，会话结束时删除了保存的结果。尚未在交互式会话中测试。
 - 早期的内部版本没有钩子，使用了一周，7 天中运行了 6 天。真正缺失的任务为 0 个，误报 6 次：4 次是因为打印的列表截断了标题，1 次是把一次性任务当成周期任务，1 次是因为列表过旧。当前版本读取完整的工具结果，并把过旧的数据报告为“无法确定”，目的就是避免这些误报。当前版本还没有经过长期使用。
 
 ## 局限

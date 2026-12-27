@@ -91,13 +91,14 @@ On 27 December 2026 we read the documentation of 19 public repositories, and the
 |---|---|---|
 | [agent-schedule-guard](https://github.com/Konoyo-014/agent-schedule-guard) | Stops a turn that says "I'll check in 60 seconds" without setting a timer | Works within a turn and has no list of expected jobs. Use it for promises made in chat |
 | [clock-out](https://github.com/nias2734-wq/clock-out) | Records `CronCreate` jobs, renews them, and wakes closed sessions (Windows) | Better at keeping jobs alive. Has no list, so it cannot know about a job that was never created |
+| [claude-code-scheduler](https://github.com/jshchnz/claude-code-scheduler) | Runs Claude jobs from launchd, crontab or Task Scheduler. Its status command compares its own task file with that scheduler | Same idea for its own jobs. Those run without an open session. Does not look at `CronCreate` jobs |
 | [cronproof](https://github.com/tomlen045/cronproof), [cronix](https://github.com/awbx/cronix) | Compare a baseline or manifest with the actual jobs | Same idea for crontab and other schedulers, not for session jobs |
 | [ai-agent-fleet-monitor](https://github.com/waltermitas/ai-agent-fleet-monitor) | Finds runs that never started or never finished | Checks runs. This tool checks registration |
 
 ## What has been tested
 
 - 29 automated tests on Windows 11 with Python 3.9, 3.12 and 3.14. macOS and Linux have not been tested.
-- The hooks ran in one real session (Claude Code 2.1.358, Windows): the missing job was reported and the stored result was removed at the end.
+- The hooks ran in one non-interactive session (`claude -p`, Claude Code 2.1.358, Windows): the missing job was reported and the stored result was removed at the end. They have not been tested in an interactive session.
 - An earlier internal version, without hooks, was in use for one week and ran on 6 of 7 days. It found 0 really missing jobs and raised 6 false alarms: 4 from job titles cut short in the printed list, 1 from a one-shot job read as recurring, 1 from an old list. This version reads the full tool result and reports old data as "not known", which is meant to prevent these. It has no long-term use yet.
 
 ## Limits
